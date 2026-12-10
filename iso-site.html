@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 인증 안내 사이트</title>
+<meta name="claude:search" content="ISO 인증이 왜 필요한지 기업 대표에게 설명하는 한 페이지 홍보 웹사이트. 일러스트로 공공입찰, 대기업 납품, 중대재해처벌법, 업무 시스템화, ESG 공급망 평가 다섯 가지 이유를 보여주고, 자가 진단 게이지, 인증 종류 탭, 취득 절차 단계, 자주 묻는 질문, 상담 문의 영역이 있습니다. 랜딩 페이지, 기업 소개 사이트, 컨설팅 홍보 페이지와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident consulting website written to company owners
+   IDEA   the certificate itself: cobalt paper, a vermilion seal, the audit checklist
+   PICTURE an illustrated industrial town with a giant certificate being stamped; each reason gets its own drawing
+   COLOUR cobalt #0b2e8a bands, white ground, vermilion #ff4a1c seal accent, sky #cfe0ff; night: ink #0c1222
+   TYPE   Black Han Sans headings + Noto Sans KR
+   LAYOUT hero: title across the top, scene full width beneath; sections alternate drawing and text; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1222);--ink:light-dark(#101629,#e9edf7);--sub:light-dark(#53607a,#a6b0c6);--line:light-dark(#dfe5f0,#24304a);--soft:light-dark(#f1f5fd,#131c33);--blue:#0b2e8a;--blue2:#1d4fd6;--red:#ff4a1c;--sky:#cfe0ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+img,svg{max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.in{max-width:1200px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-block:clamp(56px,7vw,104px)}
+h1,h2,h3{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:clamp(22px,2.4vw,28px)}
+.lead{font-size:18px;color:var(--sub);max-width:640px;margin:14px 0 0}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;white-space:nowrap}
+.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.menu a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:var(--sub)}
+.menu a:hover{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--red);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:600px){nav .btn{display:none}}
+.hero{background:var(--blue);color:#fff;overflow:hidden}
+.hero .in{padding-top:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(36px,6vw,72px);line-height:1.08;max-width:15em}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:640px;margin:18px 0 26px;opacity:.9}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.scene{display:block;width:100%;height:clamp(260px,34vw,440px);margin-top:28px}
+.stamp{animation:press 3.6s cubic-bezier(.5,0,.3,1) infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes press{0%,30%{transform:translateY(-40px)}42%{transform:translateY(0)}52%{transform:translateY(0)}70%,100%{transform:translateY(-40px)}}
+.inkmark{animation:ink 3.6s infinite}
+@keyframes ink{0%,40%{opacity:0}46%,100%{opacity:1}}
+.smoke{animation:drift 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes drift{0%{transform:translateY(0) scale(.8);opacity:.0}30%{opacity:.8}100%{transform:translate(30px,-50px) scale(1.4);opacity:0}}
+.truck{animation:drive 9s linear infinite}
+@keyframes drive{from{transform:translateX(-140px)}to{transform:translateX(760px)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;background:#0a2370;color:#fff}
+.stat{padding:26px max(3vw,16px);border-right:1px solid rgba(255,255,255,.12)}
+.stat b{display:block;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1.1;white-space:nowrap}
+.stat b em{font-style:normal;color:var(--red)}
+.stat span{opacity:.8;font-size:15px}
+.why{display:grid;gap:clamp(40px,6vw,80px);margin-top:48px}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.row:nth-child(even) .art{order:2}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.row:nth-child(even) .art{order:0}}
+.art{background:#eef3fd;border-radius:24px;aspect-ratio:5/4;display:grid;place-items:center;overflow:hidden}
+.art svg{width:100%;height:100%}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.row p{margin:12px 0 0}
+.pts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.pts li{padding-left:28px;position:relative}
+.pts li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--blue2);box-shadow:inset 0 0 0 4px var(--bg)}
+.note{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:15px;color:var(--sub)}
+.note b{color:var(--ink)}
+.gear{animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+.gear.r{animation-direction:reverse;animation-duration:6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grow{transform-box:fill-box;transform-origin:left center;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.armed .grow{transform:scaleX(0)}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.flow{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.check{background:var(--blue);color:#fff}
+.check .lead{color:#fff;opacity:.85}
+.ck{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+@media(max-width:860px){.ck{grid-template-columns:minmax(0,1fr)}}
+.qs{display:grid;gap:10px}
+.q{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);cursor:pointer;transition:background .2s}
+.q:has(input:checked){background:#fff;color:var(--blue)}
+.q input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+.gauge{background:#fff;color:#101629;border-radius:24px;padding:28px;position:sticky;top:88px}
+.gauge svg{display:block;width:100%;max-width:360px;margin:0 auto}
+.needle{transition:transform 1s cubic-bezier(.3,1.5,.5,1);transform-origin:150px 150px}
+.gauge h3{text-align:center;margin-top:8px}
+.gauge p{text-align:center;color:#53607a;margin:8px 0 18px}
+.gauge .btn{width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
+.tabs button{min-height:48px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);margin-top:24px;padding:clamp(22px,3vw,40px);border-radius:24px;background:var(--soft);align-items:center;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:760px){.tp{grid-template-columns:minmax(0,1fr)}}
+.cert{background:#fff;color:#101629;border-radius:16px;padding:26px;box-shadow:0 10px 0 var(--blue);text-align:center;border:2px solid var(--blue)}
+.cert small{display:block;color:#53607a}
+.cert b{display:block;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(44px,6vw,64px);color:var(--blue);line-height:1.1}
+.cert span{font-weight:900;font-size:20px}
+.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px 18px;margin:0}
+.kv dt{font-weight:700;color:var(--sub)}
+.kv dd{margin:0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px;position:relative}
+.steps::before{content:"";position:absolute;left:10%;right:10%;top:31px;height:6px;border-radius:3px;background:var(--line)}
+.steps .bar{position:absolute;left:10%;top:31px;height:6px;border-radius:3px;background:var(--red);transition:width .6s}
+.st{position:relative;background:none;border:0;cursor:pointer;text-align:center;padding:0 4px;font-weight:700}
+.st i{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 10px;border-radius:50%;background:var(--bg);border:3px solid var(--line);font-style:normal;font-family:'Black Han Sans',sans-serif;font-size:24px;transition:all .3s}
+.st.on i{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.1)}
+.st.done i{border-color:var(--red);color:var(--red)}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr);gap:8px}.steps::before,.steps .bar{display:none}.st{display:flex;align-items:center;gap:14px;text-align:left}.st i{margin:0;width:52px;height:52px;flex:none}}
+.sd{margin-top:24px;padding:24px 28px;border-radius:20px;border:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;animation:fade .4s}
+.sd p{margin:0;grid-column:1}
+.sd .dur{grid-row:1/3;grid-column:2;align-self:center;text-align:right;white-space:nowrap}
+.sd .dur b{display:block;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:28px;color:var(--red)}
+@media(max-width:520px){.sd{grid-template-columns:minmax(0,1fr)}.sd .dur{grid-row:auto;grid-column:1;text-align:left}}
+.faq{display:grid;gap:10px;margin-top:32px;max-width:880px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:18px 56px 18px 22px;font-weight:700;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--red);transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details div{padding:0 22px 20px;color:var(--sub)}
+.faq details[open] div{animation:fade .35s}
+.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:32px}
+.my{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.my .x{padding:18px 22px;background:var(--soft);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;font-weight:700;color:var(--sub)}
+.my .o{padding:18px 22px;font-weight:500}
+.my .o b{color:var(--red)}
+.cta{background:var(--blue);color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
+.cta .ph{font-family:'Black Han Sans',sans-serif;font-size:clamp(34px,4.6vw,52px);white-space:nowrap;margin:18px 0 4px}
+.cta small{opacity:.75}
+form{background:#fff;color:#101629;border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font-size:16px;padding:12px 14px;border:1.5px solid #c8d1e3;border-radius:10px;background:#fff;color:#101629;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.out{display:none;background:#eef3ff;border-radius:12px;padding:14px 16px;font-size:15px}
+.out.show{display:block;animation:fade .4s}
+.out pre{white-space:pre-wrap;margin:8px 0;font:inherit}
+footer{background:#071a52;color:#c9d4f2;font-size:14px}
+footer .in{padding-block:32px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.armed .grow{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0b2e8a"/><circle cx="20" cy="20" r="11" fill="#ff4a1c"/><path d="M15 20l4 4 7-8" stroke="#fff" stroke-width="3" fill="none"/></svg><span class="brand"></span></a>
+  <div class="menu"><a href="#why">왜 필요한가</a><a href="#check">자가 진단</a><a href="#types">인증 종류</a><a href="#process">취득 절차</a><a href="#faq">자주 묻는 질문</a><a href="iso-promo.html">홍보 영상</a></div>
+  <a class="btn" href="#contact">무료 진단 신청</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="in">
+    <h1>거래처는 회사 규모보다<br>인증서를 먼저 봅니다</h1>
+    <p>공공 입찰 가점, 대기업 협력사 등록, 해외 바이어, 중대재해처벌법, ESG 평가까지. 대표님 회사에 ISO 인증이 왜 지금 필요한지 한 페이지로 정리했습니다.</p>
+    <div class="acts"><a class="btn" href="#check">우리 회사도 필요할까? 30초 진단</a><a class="btn ghost" href="#why">5가지 이유 보기</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-label="공장과 사무실이 있는 거리 앞에서 큰 인증서에 도장이 찍히는 일러스트">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2e8a"/><stop offset="1" stop-color="#2556d8"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f0ff"/><stop offset="1" stop-color="#9fbbf5"/></linearGradient>
+      <pattern id="win" width="22" height="26" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="12" height="14" rx="1" fill="#cfe0ff" opacity=".85"/></pattern>
+    </defs>
+    <rect width="1200" height="440" fill="url(#sky)"/>
+    <circle cx="980" cy="110" r="70" fill="#ffd9cc" opacity=".25"/>
+    <g fill="#3b67de" opacity=".55"><rect x="20" y="180" width="70" height="200"/><rect x="100" y="150" width="50" height="230"/><rect x="420" y="170" width="60" height="210"/><rect x="900" y="160" width="80" height="220"/><rect x="1110" y="190" width="70" height="190"/></g>
+    <g><rect x="170" y="110" width="150" height="270" fill="#e9effc"/><rect x="170" y="110" width="40" height="270" fill="#c6d4f5"/><rect x="180" y="125" width="130" height="250" fill="url(#win)"/><rect x="230" y="92" width="40" height="20" fill="#c6d4f5"/></g>
+    <g><path d="M520 380V250l70-40v40l70-40v40l70-40v40l70-40v170z" fill="#f4f7ff"/><path d="M520 250l70-40v40l70-40v40l70-40v40l70-40" fill="none" stroke="#9fb3e6" stroke-width="4"/>
+      <rect x="760" y="140" width="30" height="110" fill="#dfe7fb"/><rect x="760" y="140" width="10" height="110" fill="#b9c9f0"/>
+      <circle class="smoke" cx="775" cy="125" r="16" fill="#fff"/><circle class="smoke" style="animation-delay:-3s" cx="780" cy="118" r="12" fill="#fff"/>
+      <g fill="#2556d8"><rect x="545" y="300" width="40" height="36" rx="3"/><rect x="615" y="300" width="40" height="36" rx="3"/><rect x="685" y="300" width="40" height="36" rx="3"/><rect x="755" y="300" width="40" height="36" rx="3"/></g>
+      <rect x="610" y="345" width="60" height="35" fill="#0b2e8a"/></g>
+    <rect y="378" width="1200" height="62" fill="#0a2370"/>
+    <rect y="404" width="1200" height="4" fill="#3b67de" opacity=".6"/>
+    <g class="truck"><rect x="0" y="342" width="90" height="40" rx="4" fill="#fff"/><rect x="90" y="354" width="34" height="28" rx="4" fill="#ff4a1c"/><rect x="100" y="358" width="18" height="10" fill="#cfe0ff"/><circle cx="24" cy="384" r="9" fill="#101629"/><circle cx="104" cy="384" r="9" fill="#101629"/><text x="45" y="367" text-anchor="middle" font-family="Black Han Sans" font-size="14" fill="#0b2e8a">납품</text></g>
+    <g transform="translate(880 200) rotate(-6)">
+      <rect x="8" y="12" width="250" height="190" rx="8" fill="#071a52" opacity=".45"/>
+      <rect width="250" height="190" rx="8" fill="#fff"/>
+      <rect x="10" y="10" width="230" height="170" rx="4" fill="none" stroke="#0b2e8a" stroke-width="3"/>
+      <text x="125" y="48" text-anchor="middle" font-family="Black Han Sans" font-size="24" fill="#0b2e8a">인 증 서</text>
+      <text x="125" y="70" text-anchor="middle" font-family="Noto Sans KR" font-size="12" font-weight="700" fill="#53607a">CERTIFICATE · ISO 9001</text>
+      <g fill="#c8d1e3"><rect x="40" y="88" width="170" height="7" rx="3"/><rect x="40" y="104" width="140" height="7" rx="3"/><rect x="40" y="120" width="155" height="7" rx="3"/></g>
+      <g class="inkmark"><circle cx="190" cy="150" r="26" fill="none" stroke="#ff4a1c" stroke-width="4"/><text x="190" y="157" text-anchor="middle" font-family="Black Han Sans" font-size="18" fill="#ff4a1c">인증</text></g>
+      <g class="stamp"><rect x="166" y="64" width="48" height="56" rx="6" fill="#ff4a1c"/><rect x="166" y="64" width="16" height="56" rx="6" fill="#d9330c"/><rect x="180" y="20" width="20" height="46" rx="4" fill="#101629"/><circle cx="190" cy="16" r="16" fill="#101629"/><rect x="160" y="116" width="60" height="10" rx="3" fill="#b8260a"/></g>
+    </g>
+  </svg>
+</header>
+
+<section class="stats" aria-label="주요 숫자">
+  <div class="stat"><b data-n="170">170<em>여 개국</em></b><span>ISO 표준 체계에 참여하는 나라</span></div>
+  <div class="stat"><b data-n="5">5<em>인 이상</em></b><span>2024.1.27.부터 중대재해처벌법 전면 적용</span></div>
+  <div class="stat"><b>2~4<em>개월</em></b><span>보통의 인증 취득 기간 (규모별 상이)</span></div>
+  <div class="stat"><b data-n="3">3<em>년 주기</em></b><span>매년 사후심사, 3년마다 갱신심사</span></div>
+</section>
+
+<section class="band" id="why"><div class="in">
+  <h2>대표님이 지금 ISO를 챙겨야 하는 5가지 이유</h2>
+  <p class="lead">제품이 좋아도, 가격이 맞아도 인증서 한 장 때문에 기회가 사라집니다. 실제로 어디에서 차이가 나는지 보십시오.</p>
+  <div class="why">
+
+    <div class="row"><div class="art"><svg viewBox="0 0 500 400" aria-label="ISO 보유 업체가 근소한 점수 차이로 낙찰되는 그림">
+      <rect x="60" y="300" width="380" height="16" rx="4" fill="#0b2e8a"/>
+      <text x="60" y="70" font-family="Black Han Sans" font-size="26" fill="#0b2e8a">적격심사 종합점수</text>
+      <text x="60" y="122" font-family="Noto Sans KR" font-weight="700" font-size="17" fill="#53607a">A사 · ISO 보유</text>
+      <rect class="grow" x="60" y="134" width="330" height="44" rx="6" fill="#1d4fd6"/><text x="400" y="164" font-family="Black Han Sans" font-size="22" fill="#1d4fd6">92.4</text>
+      <text x="60" y="214" font-family="Noto Sans KR" font-weight="700" font-size="17" fill="#53607a">B사 · 미보유</text>
+      <rect class="grow" x="60" y="226" width="312" height="44" rx="6" fill="#aab9d8"/><text x="382" y="256" font-family="Black Han Sans" font-size="22" fill="#8090b0">91.9</text>
+      <g class="pulse"><circle cx="400" cy="70" r="34" fill="#ff4a1c"/><text x="400" y="66" text-anchor="middle" font-family="Black Han Sans" font-size="16" fill="#fff">낙찰</text><text x="400" y="86" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="12" fill="#fff">A사</text></g>
+      <text x="60" y="350" font-family="Noto Sans KR" font-size="14" fill="#53607a">예시 점수</text>
+    </svg></div>
+    <div><span class="tag">이유 1 · 공공 입찰·조달</span><h3>0.5점 차이로 낙찰이 갈립니다</h3>
+      <p>공공기관 적격심사와 업체 평가에서는 품질·환경·안전 인증이 신인도 가점이나 평가 항목으로 반영되는 경우가 많습니다. 점수가 촘촘한 입찰일수록 인증 가점 하나가 결과를 바꿉니다.</p>
+      <ul class="pts"><li>조달·공공 공사·용역 평가에서 경영시스템 인증을 확인</li><li>경쟁사는 이미 인증서를 들고 입찰에 들어옵니다</li></ul>
+      <div class="note"><b>확인하세요.</b> 가점 여부와 배점은 기관·사업별 공고마다 다릅니다. 참여하려는 입찰의 평가 기준을 먼저 보시면 됩니다.</div></div></div>
+
+    <div class="row"><div class="art"><svg viewBox="0 0 500 400" aria-label="협력사 등록 관문에서 ISO 인증서를 확인하는 그림">
+      <rect x="40" y="320" width="420" height="10" rx="4" fill="#c8d1e3"/>
+      <rect x="210" y="90" width="26" height="232" fill="#0b2e8a"/><rect x="330" y="90" width="26" height="232" fill="#0b2e8a"/>
+      <rect x="196" y="70" width="174" height="44" rx="6" fill="#0b2e8a"/><text x="283" y="99" text-anchor="middle" font-family="Black Han Sans" font-size="18" fill="#fff">협력사 등록 심사</text>
+      <rect x="236" y="140" width="94" height="70" rx="6" fill="#fff" stroke="#1d4fd6" stroke-width="3"/><text x="283" y="172" text-anchor="middle" font-family="Black Han Sans" font-size="16" fill="#1d4fd6">ISO 9001</text><text x="283" y="194" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="12" fill="#53607a">인증서 확인</text>
+      <path class="flow" d="M60 290H470" stroke="#1d4fd6" stroke-width="4" fill="none"/>
+      <g transform="translate(70 250)"><rect width="80" height="44" rx="6" fill="#ff4a1c"/><rect x="80" y="14" width="30" height="30" rx="4" fill="#d9330c"/><circle cx="20" cy="50" r="9" fill="#101629"/><circle cx="90" cy="50" r="9" fill="#101629"/><text x="40" y="28" text-anchor="middle" font-family="Black Han Sans" font-size="14" fill="#fff">우리 회사</text></g>
+      <g transform="translate(390 220)"><rect width="74" height="64" rx="6" fill="#0b2e8a"/><text x="37" y="30" text-anchor="middle" font-family="Black Han Sans" font-size="14" fill="#fff">해외</text><text x="37" y="50" text-anchor="middle" font-family="Black Han Sans" font-size="14" fill="#fff">바이어</text></g>
+    </svg></div>
+    <div><span class="tag">이유 2 · 대기업 납품·수출</span><h3>인증이 없으면 품질을 보여줄 기회도 없습니다</h3>
+      <p>대기업·중견기업의 협력사 등록, 해외 바이어와의 계약에서 ISO 9001은 기본 자격처럼 요구되는 경우가 많습니다. 등록 서류 단계에서 걸러지면 견적도, 샘플도, 미팅도 없습니다.</p>
+      <ul class="pts"><li>협력사 등록 서류에 인증서 사본 제출 요구</li><li>해외 거래는 국가가 달라도 같은 기준으로 신뢰 확인</li><li>기존 거래처의 정기 협력사 평가 항목</li></ul></div></div>
+
+    <div class="row"><div class="art"><svg viewBox="0 0 500 400" aria-label="안전모와 방패로 표현한 안전보건 관리체계 그림">
+      <path d="M250 50l130 46v90c0 84-56 140-130 170-74-30-130-86-130-170V96z" fill="#0b2e8a"/>
+      <path d="M250 50l130 46v90c0 84-56 140-130 170z" fill="#1d4fd6"/>
+      <g transform="translate(250 175)"><path d="M-76 30a76 70 0 01152 0z" fill="#ffc21a"/><path d="M0 -40a76 70 0 0176 70H0z" fill="#ffd95c"/><rect x="-92" y="28" width="184" height="18" rx="9" fill="#f0a800"/><rect x="-10" y="-48" width="20" height="30" rx="6" fill="#f0a800"/></g>
+      <g font-family="Noto Sans KR" font-weight="700" font-size="15" fill="#fff"><text x="250" y="268" text-anchor="middle">위험성 평가 · 교육 · 점검 기록</text></g>
+      <g class="pulse"><circle cx="390" cy="300" r="46" fill="#ff4a1c"/><text x="390" y="296" text-anchor="middle" font-family="Black Han Sans" font-size="17" fill="#fff">5인 이상</text><text x="390" y="318" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="12" fill="#fff">전면 적용</text></g>
+    </svg></div>
+    <div><span class="tag">이유 3 · 중대재해처벌법</span><h3>사고 후 묻습니다. "관리체계가 있었습니까?"</h3>
+      <p>2024년 1월 27일부터 중대재해처벌법이 상시근로자 5인 이상 사업장에 전면 적용됐습니다. 중대재해가 발생하면 경영책임자가 안전보건 관리체계를 구축하고 이행했는지가 쟁점이 됩니다.</p>
+      <ul class="pts"><li>ISO 45001: 위험성 평가, 교육, 점검, 개선을 하나의 체계로</li><li>평소의 실행 기록이 그대로 남아 증빙이 됩니다</li><li>대표가 현장 상황을 정기적으로 보고받는 구조</li></ul>
+      <div class="note"><b>정확히 알아두세요.</b> 인증이 법적 책임을 면제해 주지는 않습니다. 인증 자체보다 인증 과정에서 만든 체계를 실제로 운영하는 것이 핵심입니다.</div></div></div>
+
+    <div class="row"><div class="art"><svg viewBox="0 0 500 400" aria-label="맞물려 돌아가는 톱니바퀴로 표현한 업무 시스템">
+      <g class="gear"><path d="M200 110l14-4 6 20a72 72 0 0122 9l18-11 10 10-11 18a72 72 0 019 22l20 6v20l-20 6a72 72 0 01-9 22l11 18-10 10-18-11a72 72 0 01-22 9l-6 20h-20l-6-20a72 72 0 01-22-9l-18 11-10-10 11-18a72 72 0 01-9-22l-20-6v-20l20-6a72 72 0 019-22l-11-18 10-10 18 11a72 72 0 0122-9l6-20z" fill="#0b2e8a"/><circle cx="196" cy="196" r="30" fill="#eef3fd"/></g>
+      <g class="gear r"><path d="M330 220l10-3 5 15a50 50 0 0116 7l13-8 7 7-8 13a50 50 0 017 16l15 5v12l-15 5a50 50 0 01-7 16l8 13-7 7-13-8a50 50 0 01-16 7l-5 15h-12l-5-15a50 50 0 01-16-7l-13 8-7-7 8-13a50 50 0 01-7-16l-15-5v-12l15-5a50 50 0 017-16l-8-13 7-7 13 8a50 50 0 0116-7l5-15z" fill="#ff4a1c"/><circle cx="334" cy="281" r="20" fill="#eef3fd"/></g>
+      <g transform="translate(330 70)"><rect width="120" height="90" rx="8" fill="#fff" stroke="#c8d1e3" stroke-width="2"/><rect x="14" y="16" width="70" height="8" rx="4" fill="#1d4fd6"/><rect x="14" y="34" width="92" height="6" rx="3" fill="#c8d1e3"/><rect x="14" y="48" width="80" height="6" rx="3" fill="#c8d1e3"/><rect x="14" y="62" width="88" height="6" rx="3" fill="#c8d1e3"/></g>
+      <text x="390" y="186" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="14" fill="#53607a">업무 절차서</text>
+    </svg></div>
+    <div><span class="tag">이유 4 · 회사가 달라집니다</span><h3>사람에 의존하던 회사가 시스템으로 돌아갑니다</h3>
+      <p>담당자가 바뀌면 흔들리던 업무가 문서와 절차로 남고, 불량과 클레임은 원인을 추적해 재발을 막습니다. 대표가 모든 것을 직접 확인하지 않아도 지표와 회의로 회사가 굴러갑니다.</p>
+      <ul class="pts"><li>인수인계 공백 감소, 신입 교육 시간 단축</li><li>같은 불량·같은 클레임의 반복 차단</li><li>내부 심사와 경영 검토로 정기적인 개선</li></ul></div></div>
+
+    <div class="row"><div class="art"><svg viewBox="0 0 500 400" aria-label="원청에서 협력사로 이어지는 ESG 평가 사슬">
+      <path class="flow" d="M110 200H390" stroke="#1d4fd6" stroke-width="5" fill="none"/>
+      <circle cx="100" cy="200" r="62" fill="#0b2e8a"/><text x="100" y="196" text-anchor="middle" font-family="Black Han Sans" font-size="20" fill="#fff">원청</text><text x="100" y="220" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="13" fill="#cfe0ff">대기업</text>
+      <circle cx="250" cy="200" r="50" fill="#1d4fd6"/><text x="250" y="207" text-anchor="middle" font-family="Black Han Sans" font-size="18" fill="#fff">1차 협력사</text>
+      <g class="pulse"><circle cx="400" cy="200" r="58" fill="#ff4a1c"/><text x="400" y="207" text-anchor="middle" font-family="Black Han Sans" font-size="20" fill="#fff">우리 회사</text></g>
+      <path d="M60 70c40-40 100-30 110 20-50 20-100 10-110-20z" fill="#2fae66"/><path d="M70 66c30 8 60 16 96 22" stroke="#1d7d47" stroke-width="3" fill="none"/>
+      <g transform="translate(270 300)"><rect width="190" height="52" rx="10" fill="#fff" stroke="#c8d1e3" stroke-width="2"/><text x="95" y="32" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="14" fill="#101629">ISO 14001 · ISO 45001</text></g>
+      <text x="100" y="320" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="14" fill="#53607a">ESG 평가 요청</text>
+    </svg></div>
+    <div><span class="tag">이유 5 · ESG 공급망 평가</span><h3>원청의 ESG 평가는 협력사까지 내려옵니다</h3>
+      <p>대기업들은 공급망 전체의 환경·안전 수준을 평가하고, 그 질문지는 1차, 2차 협력사까지 전달됩니다. ISO 14001과 45001은 가장 먼저 확인하는 객관적 근거 자료입니다.</p>
+      <ul class="pts"><li>협력사 ESG 자가진단·실사 질문에 인증서로 답변</li><li>환경 법규 준수와 에너지·폐기물 관리 체계화</li></ul></div></div>
+  </div>
+</div></section>
+
+<section class="band check" id="check"><div class="in">
+  <h2>우리 회사에도 ISO가 필요할까요?</h2>
+  <p class="lead">해당되는 항목을 눌러 보세요. 오른쪽 게이지가 필요도를 보여줍니다.</p>
+  <div class="ck">
+    <div class="qs" id="qs"></div>
+    <div class="gauge">
+      <svg viewBox="0 0 300 180" aria-hidden="true">
+        <path d="M30 150a120 120 0 01240 0" fill="none" stroke="#e3e9f5" stroke-width="26"/>
+        <path id="arc" d="M30 150a120 120 0 01240 0" fill="none" stroke="#ff4a1c" stroke-width="26" stroke-dasharray="0 400" style="transition:stroke-dasharray 1s"/>
+        <g class="needle" id="needle"><path d="M146 150L150 46l4 104z" fill="#101629"/></g>
+        <circle cx="150" cy="150" r="14" fill="#101629"/>
+        <text x="30" y="176" text-anchor="middle" font-size="13" fill="#53607a">낮음</text><text x="270" y="176" text-anchor="middle" font-size="13" fill="#53607a">높음</text>
+      </svg>
+      <h3 id="gh">항목을 눌러 보세요</h3>
+      <p id="gp">하나라도 해당되면 ISO가 경쟁력에 직접 영향을 줍니다.</p>
+      <a class="btn" href="#contact">결과로 무료 상담 받기</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="types"><div class="in">
+  <h2>업종과 목적에 맞는 인증을 고르세요</h2>
+  <p class="lead">여러 인증을 통합해 함께 준비하면 문서와 심사를 묶어 시간과 비용을 줄일 수 있습니다.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="tp"></div>
+</div></section>
+
+<section class="band" id="process" style="background:var(--soft)"><div class="in">
+  <h2>취득 절차는 생각보다 단순합니다</h2>
+  <p class="lead">단계를 눌러 각 단계에서 하는 일을 확인하세요. 보통 2~4개월 걸리며, 기업 규모와 준비 상태에 따라 달라집니다.</p>
+  <div class="steps" id="steps"><div class="bar" id="sbar"></div></div>
+  <div id="sd"></div>
+</div></section>
+
+<section class="band" id="faq"><div class="in">
+  <h2>대표님들이 가장 많이 묻는 질문</h2>
+  <div class="faq" id="faqs"></div>
+  <h2 style="margin-top:72px">흔한 오해, 그리고 사실</h2>
+  <div class="myths">
+    <div class="my"><div class="x">작은 회사는 필요 없다</div><div class="o">거래처는 <b>규모가 아니라 인증 여부</b>를 봅니다. 소규모 사업장도 규모에 맞게 간소하게 구축할 수 있습니다.</div></div>
+    <div class="my"><div class="x">비용이 부담된다</div><div class="o">입찰 한 건, 거래처 한 곳을 놓치는 <b>기회비용</b>과 비교해 보십시오.</div></div>
+    <div class="my"><div class="x">서류만 많아진다</div><div class="o">이미 하고 있는 일을 <b>정리해 체계로</b> 만드는 과정입니다. 필요 이상의 문서는 만들지 않습니다.</div></div>
+  </div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="in cg">
+  <div>
+    <h2>다음 입찰은 인증서와 함께 들어가십시오</h2>
+    <p style="font-size:18px;opacity:.9;margin:16px 0 0">무료 사전 진단으로 우리 회사에 필요한 인증, 예상 기간, 준비 사항을 안내해 드립니다.</p>
+    <div class="ph phone"></div>
+    <small>상호와 연락처는 예시입니다.</small>
+  </div>
+  <form id="f">
+    <div class="two"><label>회사명<input id="fc" required autocomplete="organization"></label><label>담당자<input id="fn" required autocomplete="name"></label></div>
+    <div class="two"><label>연락처<input id="fp" type="tel" required autocomplete="tel"></label><label>상시 근로자 수<select id="fs"><option>5인 미만</option><option selected>5~49인</option><option>50~299인</option><option>300인 이상</option></select></label></div>
+    <label>관심 인증<select id="fi"><option>아직 모르겠음 (진단 희망)</option><option>ISO 9001 품질</option><option>ISO 14001 환경</option><option>ISO 45001 안전보건</option><option>ISO 27001 정보보호</option><option>ISO 37001 부패방지</option><option>통합 인증</option></select></label>
+    <label>문의 내용<textarea id="fm" placeholder="예: 다음 분기 공공 입찰 준비 중입니다"></textarea></label>
+    <button class="btn" type="submit">상담 신청 내용 만들기</button>
+    <div class="out" id="out">아래 내용을 복사해 문자나 이메일로 보내 주시거나 <b class="phone"></b>로 전화 주세요.<pre id="msg"></pre><button class="btn" type="button" id="copy" style="min-height:42px">내용 복사</button></div>
+  </form>
+</div></section>
+
+<footer><div class="in"><span><b class="brand"></b> · 기업 경영시스템 인증 컨설팅</span><span>대표번호 <span class="phone"></span></span><span>ISO는 국제표준화기구(International Organization for Standardization)의 표준입니다.</span></div></footer>
+
+<script>
+{
+const BRAND='ISO 인증 상담센터', PHONE='02-000-0000';
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.brand').forEach(e=>e.textContent=BRAND);
+document.querySelectorAll('.phone').forEach(e=>e.textContent=PHONE);
+
+/* armed graphics animate when scrolled into view */
+const arms=[...document.querySelectorAll('.art')];
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('armed');io.unobserve(e.target);}}),{threshold:.35}):null;
+if(io) arms.forEach(a=>{ if(a.getBoundingClientRect().top>innerHeight){a.classList.add('armed');io.observe(a);} });
+const sio=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;sio.unobserve(e.target);const b=e.target,n=+b.dataset.n,em=b.querySelector('em').outerHTML,t0=performance.now();const f=now=>{const p=Math.min((now-t0)/1200,1);b.innerHTML=Math.round(n*(1-(1-p)**3))+em;if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}),{threshold:.6}):null;
+if(sio&&!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-n]').forEach(b=>sio.observe(b));
+
+/* self check */
+const Q=['공공기관 입찰·조달에 참여하거나 계획이 있다','대기업·중견기업에 납품하거나 협력사 등록을 준비 중이다','수출을 하거나 해외 바이어와 거래한다','상시 근로자가 5명 이상이다','제조·건설·물류 등 현장 작업이 있다','거래처에서 ESG·환경·안전 자료를 요청받은 적이 있다','담당자가 바뀌면 업무 품질이 흔들린다','고객 정보나 중요한 데이터를 다룬다'];
+$('qs').innerHTML=Q.map((q,k)=>`<label class="q"><input type="checkbox" id="q${k}"><span>${q}</span></label>`).join('');
+const L=Math.PI*120;
+function gauge(){
+  const n=Q.filter((_,k)=>$('q'+k).checked).length, f=n/Q.length;
+  $('needle').style.transform=`rotate(${-90+180*f}deg)`;
+  $('arc').setAttribute('stroke-dasharray',`${L*f} 400`);
+  const r= n>=3?['ISO가 꼭 필요한 회사입니다',`${n}개 항목이 해당됩니다. 지금 준비하지 않으면 다음 입찰과 거래에서 불리해질 수 있습니다.`]
+    : n>=1?['인증 준비를 시작할 때입니다',`${n}개 항목이 해당됩니다. 관련 인증부터 확인해 보세요.`]
+    : ['항목을 눌러 보세요','하나라도 해당되면 ISO가 경쟁력에 직접 영향을 줍니다.'];
+  $('gh').textContent=r[0]; $('gp').textContent=r[1];
+}
+$('qs').addEventListener('change',gauge); gauge();
+
+/* certificate types */
+const C=[
+ ['9001','품질경영시스템','제조, 건설, 서비스, 유통 등 거의 모든 업종','협력사 등록, 공공 입찰, 수출 거래의 기본 자격. 불량·클레임 감소와 고객 만족 관리','가장 먼저 많이 받는 인증. 다른 인증과 통합하기 쉬움'],
+ ['14001','환경경영시스템','제조, 건설, 화학, 폐기물·에너지를 다루는 업체','원청 ESG 평가 대응, 환경 법규 준수 체계, 에너지·폐기물 관리','9001과 함께 통합 인증으로 많이 준비'],
+ ['45001','안전보건경영시스템','현장 인력이 있는 제조·건설·물류 업체','중대재해처벌법 대비 안전보건 관리체계 구축과 이행 기록','5인 이상 사업장 대표에게 특히 중요'],
+ ['27001','정보보호경영시스템','IT·소프트웨어, 플랫폼, 고객 데이터를 다루는 기업','정보 유출 위험 관리, 대기업·금융권 거래 시 보안 신뢰 확보','정보보호 관련 입찰·거래에서 요구 증가'],
+ ['37001','부패방지경영시스템','공공기관 거래 기업, 윤리경영을 강조하는 기업','리베이트·청탁 위험 관리, 윤리경영과 투명성 입증','공공 부문과 대기업 거래에서 활용']];
+let ct=0;
+function tabs(){
+  $('tabs').innerHTML=C.map((c,k)=>`<button role="tab" aria-selected="${k===ct}" data-k="${k}">ISO ${c[0]}</button>`).join('');
+  const c=C[ct];
+  $('tp').innerHTML=`<div class="tp"><div class="cert"><small>ISO</small><b>${c[0]}</b><span>${c[1]}</span></div><dl class="kv"><dt>추천 대상</dt><dd>${c[2]}</dd><dt>얻는 효과</dt><dd>${c[3]}</dd><dt>참고</dt><dd>${c[4]}</dd></dl></div>`;
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ct=+b.dataset.k;tabs();$('tabs').querySelector(`[data-k="${ct}"]`).focus();}});
+tabs();
+
+/* process */
+const P=[
+ ['현황 진단','회사의 업무, 거래처 요구, 입찰 계획을 확인하고 필요한 인증과 일정을 정합니다.','1~2주'],
+ ['시스템 구축·문서화','이미 하고 있는 업무를 표준에 맞춰 정리하고 매뉴얼, 절차, 양식을 만듭니다.','3~6주'],
+ ['운영·내부 심사','만든 체계대로 실제 운영하며 기록을 남기고, 내부 심사와 경영 검토로 점검합니다.','4~8주'],
+ ['인증 심사','인증기관 심사원이 문서(1단계)와 현장 운영(2단계)을 심사하고, 지적 사항은 시정합니다.','1~2주'],
+ ['인증서 발급','인증서가 발급됩니다. 이후 매년 사후심사, 3년마다 갱신심사로 유지합니다.','발급 후 3년 유효']];
+let ps=0;
+function steps(){
+  $('steps').innerHTML='<div class="bar" id="sbar"></div>'+P.map((p,k)=>`<button class="st ${k===ps?'on':k<ps?'done':''}" data-k="${k}"><i>${k+1}</i>${p[0]}</button>`).join('');
+  $('sbar').style.width=(80*ps/(P.length-1))+'%';
+  $('sd').innerHTML=`<div class="sd" key="${ps}"><h3>${ps+1}단계 · ${P[ps][0]}</h3><p>${P[ps][1]}</p><div class="dur"><small>예상 기간</small><b>${P[ps][2]}</b></div></div>`;
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('.st');if(b){ps=+b.dataset.k;steps();}});
+steps();
+
+/* faq */
+const F=[
+ ['비용은 얼마나 드나요?','인증 종류, 사업장 수, 상시 근로자 수에 따라 심사 일수가 정해지고 그에 따라 비용이 달라집니다. 크게 인증기관 심사비와 구축 컨설팅비로 나뉩니다. 무료 사전 진단 후 회사 조건에 맞는 정확한 견적을 안내해 드립니다.'],
+ ['기간은 얼마나 걸리나요?','보통 2~4개월 정도입니다. 이미 업무 기록이 잘 남아 있는 회사는 더 빠르고, 여러 인증을 함께 받거나 사업장이 많으면 더 걸릴 수 있습니다. 입찰 일정이 있다면 역산해서 일정을 잡습니다.'],
+ ['직원이 몇 명 안 되는 작은 회사도 받을 수 있나요?','가능합니다. ISO 표준은 규모와 관계없이 적용되며, 소규모 회사는 문서와 절차를 회사 규모에 맞게 간소하게 구축합니다.'],
+ ['어떤 인증부터 받아야 하나요?','대부분 ISO 9001(품질)부터 시작합니다. 현장 인력이 있다면 45001(안전보건), 원청의 ESG 요구가 있다면 14001(환경)을 함께 준비하는 통합 인증이 효율적입니다.'],
+ ['인증 후에는 무엇을 해야 하나요?','인증서는 3년간 유효하며, 매년 사후심사를 받아 체계가 계속 운영되는지 확인받습니다. 3년이 지나면 갱신심사를 받습니다. 평소에 기록을 꾸준히 남기는 것이 가장 중요합니다.'],
+ ['정부나 지자체 지원을 받을 수 있나요?','지자체나 유관기관에서 중소기업 인증 취득 비용 일부를 지원하는 사업을 운영하는 경우가 있습니다. 해마다, 지역마다 공고가 다르므로 상담 시 해당 여부를 함께 확인해 드립니다.'],
+ ['인증기관은 어디든 괜찮나요?','인정기관(국내는 한국인정지원센터 KAB 등)의 인정을 받은 인증기관인지 반드시 확인해야 합니다. 인정받지 않은 기관의 인증서는 입찰이나 거래처에서 인정되지 않을 수 있습니다.'],
+ ['인증을 받으면 중대재해처벌법 책임이 없어지나요?','아닙니다. 인증 자체가 책임을 면제하지는 않습니다. 다만 ISO 45001을 통해 위험성 평가, 교육, 점검, 개선을 체계적으로 실행하고 기록하면 법이 요구하는 안전보건 관리체계를 갖추는 데 큰 도움이 됩니다.']];
+$('faqs').innerHTML=F.map((f,k)=>`<details${k===0?' open':''}><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('');
+
+/* contact */
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim();
+  $('msg').textContent=`[ISO 인증 상담 신청]\n회사명: ${v('fc')}\n담당자: ${v('fn')}\n연락처: ${v('fp')}\n근로자 수: ${v('fs')}\n관심 인증: ${v('fi')}\n문의 내용: ${v('fm')||'-'}`;
+  $('out').classList.add('show');
+});
+$('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{ await navigator.clipboard.writeText($('msg').textContent); b.textContent='복사했습니다'; }
+  catch(err){ const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'복사했습니다':'선택된 내용을 Ctrl+C로 복사하세요'; }
+  setTimeout(()=>b.textContent='내용 복사',2000);
+});
+}
+</script>
+</body>
+</html>
